@@ -151,6 +151,13 @@
   margin-bottom: 1.5rem;
 }
 
+@media (max-width: 767px) {
+  .center-card {
+    order: -1;
+    grid-column: 1 / -1;
+  }
+}
+
 /* Arrow icon for the button */
 .arrow-icon {
   width: 14px;

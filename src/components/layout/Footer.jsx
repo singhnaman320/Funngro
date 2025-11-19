@@ -51,22 +51,23 @@ const socialIconMap = {
 const Footer = () => {
   const { logo, navLinks, mission, downloadBadges, socialLinks, copyright } = footerData;
   const [copyrightPrefix, copyrightSuffix] = copyright.split('FUNNGRO');
+  const mobileNavSplitIndex = Math.ceil(navLinks.length / 2);
 
   return (
     <footer className="bg-[#1f2e40] border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-6 py-20 text-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center space-y-8 sm:space-y-10">
         <div className="flex justify-center">
           <img
             src={logo.src}
             alt={logo.alt}
             loading="lazy"
-            className="h-30 w-auto"
+            className="h-16 sm:h-24 w-auto"
           />
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="flex justify-center">
           <div className="w-full max-w-4xl border-y border-white/20 py-4">
-            <nav className="flex flex-wrap items-center justify-center gap-x-7 gap-y-4 text-base text-white/85">
+            <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm sm:text-base text-white/85">
               {navLinks.map((link) => (
                 <a key={link.label} href={link.href} className="hover:text-white transition-colors">
                   {link.label}
@@ -76,18 +77,23 @@ const Footer = () => {
           </div>
         </div>
 
-        <p className="mt-8 text-base text-white/80">{mission}</p>
+        <p className="text-sm sm:text-base text-white/80 leading-relaxed">{mission}</p>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-5 text-base font-semibold text-white">
-          <span>Download App</span>
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-base font-semibold text-white">
+          <span className="text-lg">Download App</span>
           {downloadBadges.map((badge) => (
-            <a key={badge.label} href="#" className="inline-flex items-center" aria-label={badge.label}>
-              <img src={badge.src} alt={badge.label} loading="lazy" className="h-12" />
+            <a
+              key={badge.label}
+              href="#"
+              className="inline-flex items-center justify-center"
+              aria-label={badge.label}
+            >
+              <img src={badge.src} alt={badge.label} loading="lazy" className="h-10 sm:h-12" />
             </a>
           ))}
         </div>
 
-        <div className="mt-12 flex items-center justify-center gap-9 text-white/80 text-xl">
+        <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-9 text-white/80 text-lg sm:text-xl">
           {socialLinks.map((item) => (
             <a key={item.label} href={item.href} className="hover:text-white transition-colors" aria-label={item.label}>
               {socialIconMap[item.icon]}
@@ -95,7 +101,7 @@ const Footer = () => {
           ))}
         </div>
 
-        <p className="mt-10 text-base text-white/80">
+        <p className="text-sm sm:text-base text-white/80">
           {copyrightPrefix}
           <span className="text-green-400">FUNNGRO</span>
           {copyrightSuffix}

@@ -33,7 +33,11 @@ const Company = () => {
   const visibleProjects = getVisibleItems(projectIdeas, projectIndex, 3);
   const visibleTestimonials = getVisibleItems(testimonials, testimonialIndex, 3);
   const visibleLogos = getVisibleItems(featuredLogos, logoIndex, featuredLogos.length);
+  const currentLogo = featuredLogos[logoIndex];
   const visibleBlogs = getVisibleItems(blogPosts, blogIndex, 3);
+  const currentProject = projectIdeas[projectIndex];
+  const currentTestimonial = testimonials[testimonialIndex];
+  const currentBlog = blogPosts[blogIndex];
 
   const [openFaq, setOpenFaq] = useState([]);
 
@@ -57,21 +61,21 @@ const Company = () => {
     <div className="bg-[#041126] min-h-screen">
       <Seo {...seo} />
       {/* Hero Section */}
-      <section className="px-6 py-16">
+      <section className="px-4 sm:px-6 py-16">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div className="space-y-8">
               <div className="space-y-6">
-                <h1 className="text-5xl lg:text-6xl font-bold text-white leading-tight">
+                <p className="text-sm uppercase tracking-[0.3em] text-green-300 lg:text-left">Smart Talent for your business</p>
+                <h1 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white leading-tight">
                   Smart Talent for<br />
                   smart<br />
                   companies
                 </h1>
                 
                 <p className="text-gray-300 text-base leading-relaxed">
-                  Cost effective, Timely delivery, Innovative ideas while<br />
-                  you help the next generation
+                  Cost effective, Timely delivery, Innovative ideas while you help the next generation
                 </p>
                 
                 <p className="text-gray-400 text-base">
@@ -80,7 +84,7 @@ const Company = () => {
               </div>
 
               {/* CTA Button */}
-              <button className="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition-colors flex items-center space-x-3">
+              <button className="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition-colors flex items-center justify-center gap-3 w-full sm:w-auto">
                 <span>Hire Teenlancer</span>
                 <span>→</span>
               </button>
@@ -107,7 +111,7 @@ const Company = () => {
 
             {/* Right Content - Funngro App Image */}
             <div className="relative flex justify-center lg:justify-end">
-              <div className="relative max-w-lg">
+              <div className="relative max-w-lg w-full">
                 <img 
                   src="https://cdn.prod.website-files.com/638b48215fd2fd34538fa6bc/63fe05934db7ce0d3580d0dd_Funngro.png" 
                   loading="lazy" 
@@ -128,10 +132,10 @@ const Company = () => {
       </section>
 
       {/* Statistics Section */}
-      <section className="px-6 py-16">
+      <section className="px-4 sm:px-6 py-16">
         <div className="max-w-7xl mx-auto">
           {/* Stats Cards */}
-          <div className="relative rounded-[2.5rem] p-10 mb-12 shadow-[0_20px_60px_rgba(2,8,23,0.55)] overflow-hidden">
+          <div className="relative rounded-[2rem] p-6 sm:p-10 mb-12 shadow-[0_20px_60px_rgba(2,8,23,0.55)] overflow-hidden">
             <div className="absolute inset-0">
               <div
                 className="absolute inset-0 bg-[#1b2533]"
@@ -143,7 +147,7 @@ const Company = () => {
               ></div>
             </div>
 
-            <div className="relative grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {/* Companies */}
               <div className="flex items-center space-x-1">
                 <div className="w-24 h-24 min-w-[6rem] min-h-[6rem] rounded-full flex items-center justify-center">
@@ -252,7 +256,7 @@ const Company = () => {
 
           {/* Contact Us Button */}
           <div className="text-center">
-            <button className="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition-colors flex items-center space-x-3 mx-auto">
+            <button className="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition-colors flex items-center justify-center gap-3 mx-auto w-full sm:w-auto">
               <span>Contact Us</span>
               <span>→</span>
             </button>
@@ -261,7 +265,7 @@ const Company = () => {
       </section>
 
       {/* Project Ideas Section */}
-      <section className="px-6 py-16 bg-gray-600/30">
+      <section className="px-4 sm:px-6 py-16 bg-gray-600/30">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-12">
@@ -274,23 +278,39 @@ const Company = () => {
           </div>
 
           {/* Service Cards */}
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            {visibleProjects.map((project) => (
-              <div
-                key={project.title}
-                className="bg-gradient-to-r bg-[#041126] backdrop-blur-sm border border-gray-600/30 rounded-2xl p-8 transition-colors"
-              >
+          <div className="mb-16 space-y-8">
+            {currentProject && (
+              <div className="md:hidden bg-gradient-to-r bg-[#041126] backdrop-blur-sm border border-gray-600/30 rounded-2xl p-8 transition-colors">
                 <div className="mb-6">
-                  <h3 className="text-2xl font-semibold text-white mb-2">{project.title}</h3>
-                  <div className="text-2xl font-bold text-green-400 mb-4">{project.price}</div>
-                  <p className="text-gray-300 text-base leading-relaxed">{project.description}</p>
+                  <h3 className="text-2xl font-semibold text-white mb-2">{currentProject.title}</h3>
+                  <div className="text-2xl font-bold text-green-400 mb-4">{currentProject.price}</div>
+                  <p className="text-gray-300 text-base leading-relaxed">{currentProject.description}</p>
                 </div>
                 <button className="text-green-400 hover:text-green-300 font-medium flex items-center space-x-2 transition-colors">
                   <span>Start Now</span>
                   <span>→</span>
                 </button>
               </div>
-            ))}
+            )}
+
+            <div className="hidden md:grid md:grid-cols-3 gap-8">
+              {visibleProjects.map((project) => (
+                <div
+                  key={project.title}
+                  className="bg-gradient-to-r bg-[#041126] backdrop-blur-sm border border-gray-600/30 rounded-2xl p-8 transition-colors"
+                >
+                  <div className="mb-6">
+                    <h3 className="text-2xl font-semibold text-white mb-2">{project.title}</h3>
+                    <div className="text-2xl font-bold text-green-400 mb-4">{project.price}</div>
+                    <p className="text-gray-300 text-base leading-relaxed">{project.description}</p>
+                  </div>
+                  <button className="text-green-400 hover:text-green-300 font-medium flex items-center space-x-2 transition-colors">
+                    <span>Start Now</span>
+                    <span>→</span>
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Navigation Arrows */}
@@ -316,7 +336,7 @@ const Company = () => {
       </section>
 
       {/* Happy Funngro Members Section */}
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-20">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <p className="uppercase tracking-[0.3em] text-sm text-green-400 mb-3">Community Love</p>
@@ -326,7 +346,27 @@ const Company = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          {currentTestimonial && (
+            <div className="md:hidden">
+              <div className="bg-[#051733] border border-white/10 rounded-3xl p-8 flex flex-col gap-6 shadow-[0_15px_45px_rgba(2,8,23,0.45)]">
+                <div className="flex items-center gap-4">
+                  <img
+                    src={currentTestimonial.avatar}
+                    alt={currentTestimonial.name}
+                    className="w-16 h-16 rounded-full object-cover border-2 border-white/20"
+                    loading="lazy"
+                  />
+                  <div>
+                    <h3 className="text-xl font-semibold text-green-400">{currentTestimonial.name}</h3>
+                    <p className="text-white text-green-400 text-sm font-medium">{currentTestimonial.role}</p>
+                  </div>
+                </div>
+                <p className="text-gray-300 text-base leading-relaxed">{currentTestimonial.quote}</p>
+              </div>
+            </div>
+          )}
+
+          <div className="hidden md:grid md:grid-cols-3 gap-8">
             {visibleTestimonials.map((member) => (
               <div
                 key={member.name}
@@ -373,8 +413,32 @@ const Company = () => {
       </section>
 
       {/* Talent Grid Section */}
-      <section className="px-6 py-20 bg-[#1f2e40]">
+      <section className="px-4 sm:px-6 py-20 bg-[#1f2e40]">
         <div className="max-w-7xl mx-auto space-y-10">
+          {/* Mobile-only Center Card */}
+          <div className="md:hidden">
+            <div className="flip-card center-card">
+              <div className="flip-card-inner">
+                <div className="flip-card-front flex flex-col items-center justify-center">
+                  <h3 className="text-2xl font-bold text-white mb-4">Talent for all your needs</h3>
+                  <p className="text-gray-300 text-base max-w-2xl">
+                    Thousands of Talented Teenagers for all your business needs. Register your interest and start working with smartest talent around.
+                  </p>
+                </div>
+                <div className="flip-card-back">
+                  <h4>Why Choose Us?</h4>
+                  <p>Access a diverse pool of talented individuals ready to bring fresh perspectives and innovative solutions to your projects. Our platform connects you with the best young talent across various domains.</p>
+                  <button className="view-button">
+                    Learn More
+                    <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="grid gap-5 md:grid-cols-5">
             {[
               { 
@@ -472,7 +536,7 @@ const Company = () => {
             </div>
 
             {/* Center Card */}
-            <div className="flip-card center-card">
+            <div className="flip-card center-card hidden md:block">
               <div className="flip-card-inner">
                 <div className="flip-card-front flex flex-col items-center justify-center">
                   <h3 className="text-2xl font-bold text-white mb-4">Talent for all your needs</h3>
@@ -797,7 +861,7 @@ const Company = () => {
       </section>
 
       {/* 7th Section: Why work with Teens */}
-      <section className="px-6 py-20 bg-[#1f2e40]">
+      <section className="px-4 sm:px-6 py-20 bg-[#1f2e40]">
         <div className="max-w-7xl mx-auto">
           {/* Section header */}
           <div className="text-center mx-auto mb-12">
@@ -842,7 +906,7 @@ const Company = () => {
                 * Help the next generation the way someone helped you
               </p>
 
-              <div className="flex flex-wrap gap-4 items-center pl-40">
+              <div className="flex flex-wrap gap-4 items-center justify-center lg:justify-start lg:pl-40">
                 <button className="px-8 py-3 rounded-full bg-green-500 hover:bg-green-600 text-white font-semibold text-sm lg:text-base transition-colors">
                   Start Now
                 </button>
@@ -857,14 +921,14 @@ const Company = () => {
       </section>
 
       {/* 8th Section: We are Featured in */}
-      <section className="px-6 py-20 bg-[#041126]">
+      <section className="px-4 sm:px-6 py-20 bg-[#041126]">
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-4xl lg:text-5xl font-bold text-white">We are Featured in</h2>
           <p className="mt-4 text-gray-300 text-base lg:text-lg">
             The world is talking about Funngro, check out what everyone is saying
           </p>
 
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-6 lg:gap-8">
+          <div className="mt-12 hidden md:grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-6 lg:gap-8">
             {visibleLogos.map((logo) => (
               <div key={logo.name} className="flex items-center justify-center">
                 <div className="w-28 h-28 rounded-full bg-white flex items-center justify-center shadow-lg">
@@ -879,7 +943,20 @@ const Company = () => {
             ))}
           </div>
 
-          <div className="mt-12 flex justify-center">
+          <div className="mt-12 md:hidden flex flex-col items-center gap-6">
+            {currentLogo && (
+              <div className="flex items-center justify-center">
+                <div className="w-40 h-40 rounded-full bg-white flex items-center justify-center shadow-lg">
+                  <img
+                    src={currentLogo.url}
+                    alt={currentLogo.name}
+                    loading="lazy"
+                    className="w-28 h-28 object-contain"
+                  />
+                </div>
+              </div>
+            )}
+
             <div className="flex justify-center items-end space-x-8">
               <button className="hover:opacity-70 transition-opacity" onClick={() => handleLogoNav(-1)}>
                 <img
@@ -910,39 +987,68 @@ const Company = () => {
             Simple steps to start working with Talented Teenagers
           </p>
 
-          <div className="mt-12 flex flex-col items-center gap-6">
-            <div className="flex flex-row items-center justify-center gap-4 whitespace-nowrap overflow-x-auto py-4">
+          <div className="mt-12 w-full flex flex-col items-center gap-10">
+            {/* Mobile timeline */}
+            <div className="w-full space-y-8 md:hidden">
               {workingSteps.map((step, index) => (
-                <div key={`circle-${step.title}`} className="flex items-center gap-4">
-                  <div className="w-24 h-24 rounded-full border-2 border-dashed border-green-400 flex items-center justify-center bg-[#02131f] shadow-[0_0_15px_rgba(16,185,129,0.45)]">
-                    <div className="w-20 h-20 rounded-full bg-[#13ce59] flex items-center justify-center text-white font-semibold text-2xl shadow-[0_0_20px_rgba(0,0,0,0.45)]">
-                      {index + 1}
+                <div key={`mobile-step-${step.title}`} className="flex items-start gap-4">
+                  <div className="flex flex-col items-center">
+                    <div className="w-16 h-16 rounded-full border-2 border-dashed border-green-400 flex items-center justify-center bg-[#02131f] shadow-[0_0_15px_rgba(16,185,129,0.45)]">
+                      <div className="w-12 h-12 rounded-full bg-[#13ce59] flex items-center justify-center text-white font-semibold text-lg shadow-[0_0_20px_rgba(0,0,0,0.45)]">
+                        {index + 1}
+                      </div>
                     </div>
+                    {index < workingSteps.length - 1 && (
+                      <div className="flex flex-col items-center mt-2">
+                        <span className="w-0.5 h-10 bg-gradient-to-b from-green-400/70 to-green-400/10"></span>
+                        <span className="text-green-400 text-lg leading-none">▼</span>
+                        <span className="w-0.5 h-10 bg-gradient-to-b from-green-400/10 to-transparent"></span>
+                      </div>
+                    )}
                   </div>
-                  {index < workingSteps.length - 1 && (
-                    <div className="flex items-center gap-2">
-                      <span className="h-0.5 w-9 border-t border-dashed border-green-400"></span>
-                      <span className="text-2xl text-green-400 leading-none pb-2">→</span>
-                      <span className="h-0.5 w-9 border-t border-dashed border-green-400"></span>
-                    </div>
-                  )}
+                  <div className="flex-1 text-left space-y-1">
+                    <h3 className="text-xl font-semibold text-white">{step.title}</h3>
+                    <p className="text-base text-gray-300 leading-relaxed">{step.detail}</p>
+                  </div>
                 </div>
               ))}
             </div>
-            <div className="grid w-full grid-cols-1 gap-6 text-center sm:grid-cols-2 lg:grid-cols-5">
-              {workingSteps.map((step) => (
-                <div key={`text-${step.title}`}>
-                  <h3 className="text-xl font-semibold text-white">{step.title}</h3>
-                  <p className="text-base text-gray-200 leading-relaxed">{step.detail}</p>
-                </div>
-              ))}
+
+            {/* Desktop / Tablet layout */}
+            <div className="hidden w-full flex-col items-center gap-6 md:flex">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 whitespace-nowrap overflow-x-auto py-4">
+                {workingSteps.map((step, index) => (
+                  <div key={`circle-${step.title}`} className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-dashed border-green-400 flex items-center justify-center bg-[#02131f] shadow-[0_0_15px_rgba(16,185,129,0.45)]">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#13ce59] flex items-center justify-center text-white font-semibold text-xl sm:text-2xl shadow-[0_0_20px_rgba(0,0,0,0.45)]">
+                        {index + 1}
+                      </div>
+                    </div>
+                    {index < workingSteps.length - 1 && (
+                      <div className="hidden sm:flex items-center gap-2">
+                        <span className="h-0.5 w-9 border-t border-dashed border-green-400"></span>
+                        <span className="text-2xl text-green-400 leading-none pb-2">→</span>
+                        <span className="h-0.5 w-9 border-t border-dashed border-green-400"></span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className="grid w-full grid-cols-1 gap-6 text-center sm:grid-cols-2 lg:grid-cols-5">
+                {workingSteps.map((step) => (
+                  <div key={`text-${step.title}`}>
+                    <h3 className="text-xl font-semibold text-white">{step.title}</h3>
+                    <p className="text-base text-gray-200 leading-relaxed">{step.detail}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 10th Section: FAQ */}
-      <section className="px-6 py-20 bg-[#041126]">
+      <section className="px-4 sm:px-6 py-20 bg-[#041126]">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col items-center text-center">
             <h2 className="text-4xl lg:text-5xl font-bold text-white">Frequently Asked Questions</h2>
@@ -974,7 +1080,7 @@ const Company = () => {
                 </div>
               ))}
             </div>
-            <div className="rounded-lg border border-white/15 bg-[#3b435f] px-8 py-10 shadow-[0_20px_45px_rgba(0,0,0,0.45)] min-h-[260px]">
+            <div className="rounded-lg border border-white/15 bg-[#3b435f] px-6 sm:px-8 py-10 shadow-[0_20px_45px_rgba(0,0,0,0.45)] min-h-[260px] text-center lg:text-left">
               <p className="text-sm uppercase tracking-[0.3em] text-green-300">Have a Question?</p>
               <h3 className="mt-4 text-3xl font-semibold text-white">
                 Check out our answers to frequently asked questions
@@ -989,36 +1095,36 @@ const Company = () => {
       </section>
 
       {/* 11th Section: About Funngro */}
-      <section className="px-6 py-20 bg-gradient-to-b from-[#101b29] via-[#101b29] to-[#121c2b]">
+      <section className="px-4 sm:px-6 py-20 bg-gradient-to-b from-[#101b29] via-[#101b29] to-[#121c2b]">
         <div className="max-w-7xl mx-auto">
           <div className="grid gap-12 lg:grid-cols-2 items-center">
-            <div className="flex justify-center lg:justify-start">
-              <div className="relative w-full max-w-xl lg:max-w-2xl rounded-[36px] bg-gradient from-[#101b29] via-[#101b29] to-[#101b29] p-6">
+            <div className="flex justify-center lg:justify-start order-1 lg:order-1">
+              <div className="relative w-full max-w-lg sm:max-w-xl lg:max-w-2xl rounded-[36px] bg-gradient from-[#101b29] via-[#101b29] to-[#101b29] p-5 sm:p-6">
                 <img
                   src="https://cdn.prod.website-files.com/638b48215fd2fd34538fa6bc/638de81514dc6e31e2578d60_about-funngro.png"
                   alt="Funngro About Illustration"
                   loading="lazy"
-                  className="w-full h-[520px] lg:h-[720px] object-contain"
+                  className="w-full h-[320px] sm:h-[420px] lg:h-[720px] object-contain"
                 />
                 <div className="pointer-events-none absolute inset-0 rounded-[36px]"></div>
               </div>
             </div>
-            <div className="space-y-6 text-white">
+            <div className="space-y-6 text-white text-center lg:text-left order-2 lg:order-2">
               {/* <p className="text-base uppercase tracking-[0.3em] text-white/60">About Funngro</p> */}
-              <h2 className="text-4xl lg:text-5xl font-bold text-white">
-                The name says it all.<br/> <span className="text-green-400">&quot;Its Fun to Grow&quot;</span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+                The name says it all.<br className="hidden sm:block"/> <span className="text-green-400">&quot;Its Fun to Grow&quot;</span>
               </h2>
-              <p className="text-lg text-gray-200 leading-relaxed">
+              <p className="text-base sm:text-lg text-gray-200 leading-relaxed">
                 Funngro is built by educators, Tech enthusiasts, IIM alumni, Finance experts but most importantly
                 by loving parents. We are thankful to those mentors who helped us in early stages of our lives, and
                 Funngro is our effort to give back to the society. Funngro is a mission to enable Teenagers to become
                 financially empowered and grow up to be responsible citizens.
               </p>
-              <p className="text-lg lg:text-xl text-green-300 font-semibold">
+              <p className="text-base sm:text-lg lg:text-xl text-green-300 font-semibold">
                 Enable Smart Teenagers and Smart Companies to realize their full potentials
               </p>
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-3 text-white">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-white text-base sm:text-lg">
                   <span>Payal Jain, CEO</span>
                   <a
                     href="https://www.linkedin.com"
@@ -1040,7 +1146,7 @@ const Company = () => {
                     </svg>
                   </a>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 text-white">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-white text-base sm:text-lg">
                   <span>Anik Jain, CGO</span>
                   <a
                     href="https://www.linkedin.com"
@@ -1069,36 +1175,58 @@ const Company = () => {
       </section>
 
       {/* 12th Section: Fun Blogs */}
-      <section className="px-6 py-20 bg-[#121e2b]">
+      <section className="px-4 sm:px-6 py-20 bg-[#121e2b]">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-4xl lg:text-5xl font-bold text-white">Fun blogs</h2>
           <p className="mt-3 text-gray-300 text-base lg:text-lg">
             An investment in knowledge pays the best interest, read on.
           </p>
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-3">
-            {visibleBlogs.map((blog) => (
-              <article key={blog.title} className="relative pb-10">
+          <div className="mt-12 space-y-8">
+            {currentBlog && (
+              <article className="md:hidden relative pb-10">
                 <div className="rounded-[26px] overflow-hidden shadow-[0_25px_50px_rgba(0,0,0,0.45)]">
                   <img
-                    src={blog.image}
-                    alt={blog.title}
+                    src={currentBlog.image}
+                    alt={currentBlog.title}
                     loading="lazy"
                     className="h-64 w-full object-cover filter grayscale"
                   />
                 </div>
-                <div className="absolute left-1/2 top-[70%] w-[88%] -translate-x-1/2 rounded-[22px] bg-[#1f2e40] border border-white/10 p-5 text-left shadow-[0_20px_35px_rgba(0,0,0,0.45)]">
-                  <h3 className="text-lg font-semibold text-white">{blog.title}</h3>
+                <div className="absolute left-1/2 top-[72%] sm:top-[70%] w-[90%] sm:w-[88%] -translate-x-1/2 rounded-[22px] bg-[#1f2e40] border border-white/10 p-5 text-left shadow-[0_20px_35px_rgba(0,0,0,0.45)]">
+                  <h3 className="text-lg font-semibold text-white">{currentBlog.title}</h3>
                   <button className="mt-3 flex items-center gap-2 text-sm font-semibold text-green-400">
                     Read More
                     <span>→</span>
                   </button>
                 </div>
               </article>
-            ))}
+            )}
+
+            <div className="hidden md:grid gap-10 lg:grid-cols-3">
+              {visibleBlogs.map((blog) => (
+                <article key={blog.title} className="relative pb-10">
+                  <div className="rounded-[26px] overflow-hidden shadow-[0_25px_50px_rgba(0,0,0,0.45)]">
+                    <img
+                      src={blog.image}
+                      alt={blog.title}
+                      loading="lazy"
+                      className="h-64 w-full object-cover filter grayscale"
+                    />
+                  </div>
+                  <div className="absolute left-1/2 top-[72%] sm:top-[70%] w-[90%] sm:w-[88%] -translate-x-1/2 rounded-[22px] bg-[#1f2e40] border border-white/10 p-5 text-left shadow-[0_20px_35px_rgba(0,0,0,0.45)]">
+                    <h3 className="text-lg font-semibold text-white">{blog.title}</h3>
+                    <button className="mt-3 flex items-center gap-2 text-sm font-semibold text-green-400">
+                      Read More
+                      <span>→</span>
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-25 flex items-center justify-center gap-4">
+          <div className="mt-22 flex items-center justify-center gap-4">
             <button
               className="h-14 w-14 rounded-full bg-[#152132] text-white/80 hover:bg-[#1f2f45] transition flex items-center justify-center shadow-[0_15px_30px_rgba(0,0,0,0.45)]"
               onClick={() => handleBlogNav(-1)}
